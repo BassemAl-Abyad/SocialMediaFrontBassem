@@ -14,10 +14,16 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage((payload) => {
-  const title = payload.notification?.title || 'Background Message';
+  const title =
+    payload.notification?.title ||
+    payload.data?.title ||
+    'Background Message';
   const options = {
-    body: payload.notification?.body || 'You have a new message.',
-    icon: '/favicon.ico'
+    body:
+      payload.notification?.body ||
+      payload.data?.body ||
+      'You have a new message.',
+    icon: payload.notification?.icon || payload.data?.icon || '/favicon.ico',
   };
   self.registration.showNotification(title, options);
 });

@@ -56,9 +56,11 @@ const getFcmToken = async () => {
 const sendNotification = async (token) => {
   const statusEl = document.getElementById("status");
   if (!token) {
-    const message = "No token available. Get a token first or paste one into the input.";
+    const message =
+      "No token available. Get a token first or paste one into the input.";
     log(message);
-    statusEl.innerHTML = '<span class="text-danger">Failed: token missing</span>';
+    statusEl.innerHTML =
+      '<span class="text-danger">Failed: token missing</span>';
     return;
   }
 
@@ -77,7 +79,10 @@ const sendNotification = async (token) => {
     }
 
     const data = await response.json().catch(() => null);
-    log("Notification request succeeded." + (data ? ` Response: ${JSON.stringify(data)}` : ""));
+    log(
+      "Notification request succeeded." +
+        (data ? ` Response: ${JSON.stringify(data)}` : ""),
+    );
     statusEl.innerHTML = '<span class="text-success">Notification sent</span>';
   } catch (error) {
     log("Sending notification failed: " + error);
@@ -88,10 +93,15 @@ const sendNotification = async (token) => {
 messaging.onMessage((payload) => {
   log("Foreground message received: " + JSON.stringify(payload));
 
-  const title = payload.notification?.title || "New Notification";
+  const title =
+    payload.notification?.title || payload.data?.title || "New Notification";
+  const body =
+    payload.notification?.body ||
+    payload.data?.body ||
+    JSON.stringify(payload.data || payload);
   const options = {
-    body: payload.notification?.body || "You have a new message.",
-    icon: payload.notification?.icon || "/favicon.ico",
+    body,
+    icon: payload.notification?.icon || payload.data?.icon || "/favicon.ico",
   };
 
   if (Notification.permission === "granted") {
@@ -123,7 +133,8 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   });
   document.getElementById("sendTestBtn").addEventListener("click", () => {
-    const token = document.getElementById("tokenBox").value.trim() || latestToken;
+    const token =
+      document.getElementById("tokenBox").value.trim() || latestToken;
     sendNotification(token);
   });
 });
