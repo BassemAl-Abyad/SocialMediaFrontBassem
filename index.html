@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firebase Notification Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; max-width: 650px; }
+    button { margin: 0.5rem 0; padding: 0.75rem 1rem; font-size: 1rem; }
+    #log { background: #f8f8f8; border: 1px solid #ddd; padding: 1rem; white-space: pre-wrap; min-height: 8rem; }
+    .small { color: #555; font-size: 0.95rem; }
+    .config { margin: 1rem 0; padding: 1rem; background: #fff3cd; border: 1px solid #ffeeba; }
+  </style>
+</head>
+<body>
+  <h1>Firebase Notification Test</h1>
+  <p class="small">This page helps you request notification permission and obtain an FCM token for Firebase Cloud Messaging.</p>
+
+  <button id="requestPermission">Request Notification Permission</button><br />
+  <button id="getToken">Get FCM Token</button>
+  <button id="logToken" disabled>Log Last Token</button>
+
+  <h2>Output</h2>
+  <div id="log">Ready.</div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-messaging-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
