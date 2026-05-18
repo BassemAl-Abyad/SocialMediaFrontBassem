@@ -53,8 +53,54 @@ const getFcmToken = async () => {
   }
 };
 
+const sendNotification = async (token) => {
+  const statusEl = document.getElementById("status");
+  if (!token) {
+    const message = "No token available. Get a token first or paste one into the input.";
+    log(message);
+    statusEl.innerHTML = '<span class="text-danger">Failed: token missing</span>';
+    return;
+  }
+
+  log("Sending notification token to backend...");
+  try {
+    const response = await fetch(BACKEND_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ token }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Backend returned status ${response.status}`);
+    }
+
+    const data = await response.json().catch(() => null);
+    log("Notification request succeeded." + (data ? ` Response: ${JSON.stringify(data)}` : ""));
+    statusEl.innerHTML = '<span class="text-success">Notification sent</span>';
+  } catch (error) {
+    log("Sending notification failed: " + error);
+    statusEl.innerHTML = '<span class="text-danger">Failed</span>';
+  }
+};
+
 messaging.onMessage((payload) => {
   log("Foreground message received: " + JSON.stringify(payload));
+
+  const title = payload.notification?.title || "New Notification";
+  const options = {
+    body: payload.notification?.body || "You have a new message.",
+    icon: payload.notification?.icon || "/favicon.ico",
+  };
+
+  if (Notification.permission === "granted") {
+    try {
+      new Notification(title, options);
+    } catch (error) {
+      log("Unable to show notification: " + error);
+    }
+  }
 });
 
 if ("serviceWorker" in navigator) {
@@ -75,5 +121,9 @@ window.addEventListener("DOMContentLoaded", () => {
     if (latestToken) {
       log("Latest token:\n" + latestToken);
     }
+  });
+  document.getElementById("sendTestBtn").addEventListener("click", () => {
+    const token = document.getElementById("tokenBox").value.trim() || latestToken;
+    sendNotification(token);
   });
 });

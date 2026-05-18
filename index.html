@@ -20,6 +20,14 @@
   <button id="getToken">Get FCM Token</button>
   <button id="logToken" disabled>Log Last Token</button>
 
+  <section style="margin-top:1.5rem;">
+    <h2>Send Test Notification</h2>
+    <p class="small">Paste an FCM token or leave blank to use the latest token obtained from Firebase.</p>
+    <input id="tokenBox" type="text" placeholder="Enter FCM token here" style="width:100%;padding:0.75rem;margin:0.5rem 0;" />
+    <button id="sendTestBtn">Send Test Notification</button>
+    <div id="status" class="small" style="margin-top:0.5rem;"></div>
+  </section>
+
   <h2>Output</h2>
   <div id="log">Ready.</div>
 
