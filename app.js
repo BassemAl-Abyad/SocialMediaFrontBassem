@@ -8,6 +8,8 @@ const firebaseConfig = {
   measurementId: "G-KWVM03CKYJ",
 };
 
+const BACKEND_URL = "http://localhost:3000/send-notification";
+
 firebase.initializeApp(firebaseConfig);
 
 const messaging = firebase.messaging();
